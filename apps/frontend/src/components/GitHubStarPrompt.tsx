@@ -19,10 +19,10 @@ export function GitHubStarPrompt() {
   useEffect(() => {
     if (!open) return;
     const closeOnOutsideClick = (event: PointerEvent) => {
-      if (!promptRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!promptRef.current?.contains(event.target as Node)) dismiss();
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') dismiss();
     };
     document.addEventListener('pointerdown', closeOnOutsideClick);
     document.addEventListener('keydown', closeOnEscape);
