@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpenText, Keyboard, Lightning, List, Shar
 import HNReels from './components/HNReels';
 import { BrandLogo } from './components/BrandLogo';
 import { GitHubStar } from './components/GitHubStar';
+import { GitHubStarPrompt } from './components/GitHubStarPrompt';
 import { SourceLogo } from './components/SourceLogo';
 import { ThemeToggle } from './components/ThemeToggle';
 import { shareLink } from './components/shared/helpers';
@@ -66,7 +67,7 @@ function Landing({ onStart }: { onStart: () => void }) {
     <Reveal className="feature-section roadmap-section" id="roadmap"><div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-rule" /> {content.roadmap.eyebrow}</p><h2>{content.roadmap.title[0]}<br /><em>{content.roadmap.title[1]}</em></h2></div></div><div className="feature-grid">{content.roadmap.items.map(([title, description]) => <article key={title}><span className="source-pill">{content.roadmap.badge}</span><h3>{title}</h3><p>{description}</p></article>)}</div></Reveal>
 
     <Reveal className="final-cta"><p className="eyebrow"><span className="eyebrow-rule" /> {content.final.eyebrow}</p><h2>{content.final.title[0]}<br /><em>{content.final.title[1]}</em></h2><button className="primary-button" onClick={onStart}>{content.nav.startReading} <ArrowRight size={17} weight="bold" /></button><button className="share-button" type="button" onClick={shareLanding}><ShareNetwork size={16} /> {shared ? content.final.copied : content.final.share}</button></Reveal>
-    <Reveal tag="footer" className="landing-footer"><span>{content.footer.copyright}</span><a href="https://eureka.et" target="_blank" rel="noreferrer">{content.footer.creator} <ArrowUpRight size={13} /></a><span>{content.footer.note}</span></Reveal>
+    <Reveal tag="footer" className="landing-footer"><span>{content.footer.copyright}</span><a href="https://eureka.et" target="_blank" rel="noreferrer">{content.footer.creator} <ArrowUpRight size={13} /></a><span>{content.footer.note}</span></Reveal><GitHubStarPrompt />
   </main>;
 }
 

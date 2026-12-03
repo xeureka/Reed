@@ -222,6 +222,7 @@ html.js .reveal.is-revealed .feature-grid > *:nth-child(4) { animation-delay: .2
   .section-heading { display: block; padding-inline: 0; }
   .section-deck { margin-top: 30px; }
   .landing-footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .github-star-prompt { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 28px)); }
   .story-slide { padding: 22px 10px 15px; }
   .story-shell { min-height: calc(100dvh - 167px); padding: 18px; }
   .story-content h2 { padding-right: 28px; font-size: clamp(2.2rem, 12vw, 4rem); }
@@ -244,6 +245,17 @@ html.js .reveal.is-revealed .feature-grid > *:nth-child(4) { animation-delay: .2
 .github-star-divider { width: 1px; height: 17px; flex: 0 0 1px; background: currentColor; opacity: .45; }
 .github-star-count { min-width: 1.2ch; padding: 0 !important; color: inherit !important; background: transparent !important; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .github-star:hover { color: var(--paper) !important; background: var(--accent) !important; border-color: var(--accent) !important; }
+.github-star-prompt { position: fixed; right: max(18px, var(--space)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 20; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; width: min(360px, calc(100vw - 36px)); border: 1px solid var(--rule); padding: 14px 14px 14px 16px; color: var(--ink); background: var(--paper); animation: prompt-in .22s ease-out both; }
+.github-star-prompt-mark { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--accent); color: var(--accent); }
+.github-star-prompt-mark svg:last-child { margin-top: -5px; margin-left: 14px; }
+.github-star-prompt-copy { display: grid; gap: 3px; min-width: 0; }
+.github-star-prompt-copy strong { font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.github-star-prompt-copy span { color: var(--muted); font: 14px var(--serif); }
+.github-star-prompt a { display: inline-flex; min-height: 40px; align-items: center; gap: 5px; border: 1px solid var(--accent); padding: 0 9px; color: var(--accent); font: 700 10px var(--mono); text-transform: uppercase; white-space: nowrap; }
+.github-star-prompt a:hover { color: var(--paper); background: var(--accent); }
+.github-star-prompt-close { position: absolute; top: 5px; right: 5px; display: grid; width: 30px; height: 30px; place-items: center; color: var(--muted); background: transparent; }
+.github-star-prompt-close:hover { color: var(--accent); }
+@keyframes prompt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 .source-marquee { width: min(100%, 1280px); min-width: 0; }
 .source-viewport { position: relative; min-width: 0; flex: 1; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }

@@ -3,6 +3,7 @@ import { useStoryData, useArrowKeySnap } from "./hooks";
 import type { FeedSource } from './hooks/useStoryData';
 import StoryCard from "./StoryCard";
 import Header from "./Header";
+import { GitHubStarPrompt } from '../GitHubStarPrompt';
 
 interface HNReelsProps { onBack: () => void; }
 
@@ -53,7 +54,7 @@ const HNReels = ({ onBack }: HNReelsProps) => {
           {loadingMore && <><span className="loading-spinner small" /> <span>Loading the next stories…</span></>}
           {!loadingMore && !hasMore && items.length > 0 && <span>You’re all caught up.</span>}
         </div>
-      </div>
+      </div><GitHubStarPrompt />
     </div>
   );
 };
